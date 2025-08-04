@@ -1,0 +1,177 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --background: hsl(240, 10%, 6%);
+  --foreground: hsl(0, 0%, 100%);
+  --muted: hsl(240, 5%, 15%);
+  --muted-foreground: hsl(240, 5%, 65%);
+  --popover: hsl(240, 10%, 12%);
+  --popover-foreground: hsl(0, 0%, 100%);
+  --card: hsl(240, 10%, 12%);
+  --card-foreground: hsl(0, 0%, 100%);
+  --border: hsl(240, 5%, 20%);
+  --input: hsl(240, 5%, 20%);
+  --primary: hsl(207, 90%, 54%);
+  --primary-foreground: hsl(211, 100%, 99%);
+  --secondary: hsl(240, 5%, 15%);
+  --secondary-foreground: hsl(0, 0%, 100%);
+  --accent: hsl(240, 5%, 15%);
+  --accent-foreground: hsl(0, 0%, 100%);
+  --destructive: hsl(0, 84.2%, 60.2%);
+  --destructive-foreground: hsl(60, 9.1%, 97.8%);
+  --ring: hsl(207, 90%, 54%);
+  --radius: 0.5rem;
+  
+  /* Video frame custom colors */
+  --frame-black: hsl(0, 0%, 0%);
+  --frame-dark: hsl(0, 0%, 12%);
+  --frame-bg: hsl(0, 0%, 6%);
+  --frame-text: hsl(0, 0%, 100%);
+  --frame-accent: hsl(207, 90%, 54%);
+  --frame-controls: hsl(0, 0%, 20%);
+}
+
+.dark {
+  --background: hsl(240, 10%, 6%);
+  --foreground: hsl(0, 0%, 100%);
+  --muted: hsl(240, 5%, 15%);
+  --muted-foreground: hsl(240, 5%, 65%);
+  --popover: hsl(240, 10%, 12%);
+  --popover-foreground: hsl(0, 0%, 100%);
+  --card: hsl(240, 10%, 12%);
+  --card-foreground: hsl(0, 0%, 100%);
+  --border: hsl(240, 5%, 20%);
+  --input: hsl(240, 5%, 20%);
+  --primary: hsl(207, 90%, 54%);
+  --primary-foreground: hsl(211, 100%, 99%);
+  --secondary: hsl(240, 5%, 15%);
+  --secondary-foreground: hsl(0, 0%, 100%);
+  --accent: hsl(240, 5%, 15%);
+  --accent-foreground: hsl(0, 0%, 100%);
+  --destructive: hsl(0, 62.8%, 30.6%);
+  --destructive-foreground: hsl(0, 0%, 98%);
+  --ring: hsl(240, 4.9%, 83.9%);
+  --radius: 0.5rem;
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply font-sans antialiased;
+    background-color: var(--frame-bg);
+    color: var(--frame-text);
+    font-family: 'Inter', system-ui, sans-serif;
+  }
+}
+
+/* Custom slider styles */
+.video-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  background: transparent;
+  cursor: pointer;
+  height: 4px;
+  border-radius: 2px;
+}
+
+.video-slider::-webkit-slider-track {
+  background: var(--frame-controls);
+  height: 4px;
+  border-radius: 2px;
+}
+
+.video-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  background: var(--frame-accent);
+  height: 16px;
+  width: 16px;
+  border-radius: 50%;
+  cursor: pointer;
+}
+
+.video-slider::-moz-range-track {
+  background: var(--frame-controls);
+  height: 4px;
+  border-radius: 2px;
+  border: none;
+}
+
+.video-slider::-moz-range-thumb {
+  background: var(--frame-accent);
+  height: 16px;
+  width: 16px;
+  border-radius: 50%;
+  cursor: pointer;
+  border: none;
+}
+
+/* Toggle switch styles */
+.toggle-switch {
+  width: 50px;
+  height: 24px;
+  background-color: var(--frame-controls);
+  border-radius: 12px;
+  position: relative;
+  cursor: pointer;
+  transition: background-color 0.3s;
+}
+
+.toggle-switch.active {
+  background-color: var(--frame-accent);
+}
+
+.toggle-slider {
+  width: 20px;
+  height: 20px;
+  background: white;
+  border-radius: 50%;
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  transition: transform 0.3s;
+}
+
+.toggle-switch.active .toggle-slider {
+  transform: translateX(26px);
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--frame-dark);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--frame-controls);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--frame-accent);
+}
+
+/* Video item hover effects */
+.video-item:hover {
+  transform: translateY(-2px);
+  transition: transform 0.2s ease;
+}
+
+/* Control auto-hide transitions */
+.controls-fade {
+  transition: opacity 0.3s ease;
+}
+
+/* File drop zone styles */
+.drop-zone-active {
+  border-color: var(--frame-accent) !important;
+  background-color: rgba(74, 144, 226, 0.05);
+}
